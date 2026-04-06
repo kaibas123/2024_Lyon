@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Image Compare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+        <input type="text" disabled>
+        <img src="after.jpg" class="after">
+        <img src="before.jpg" class="before">
+    </div>
+</body>
+</html>
+
+<script>
+    let move = false;
+
+    document.querySelector("div").addEventListener("mousedown", (e) => {
+        if (move !== false) return false;
+        move = e.offsetX;
+    });
+    document.querySelector("div").addEventListener("mousemove", (e) => {
+        if (move === false) return false;
+        move = e.offsetX;
+        console.log(move);
+
+        move = move > 600 ? 600 : (move < 0 ? 0 : move);
+
+        document.querySelector("input").style.left = move + "px";
+        document.querySelector(".before").style.width = move + "px";
+        document.querySelector("div").style.cursor = "ew-resize";
+    });
+    document.querySelector("div").addEventListener("mouseup", endAction);
+
+    function endAction() {
+        if (move === false) return false;
+        move = false;
+        document.querySelector("div").style.cursor = "default";
+    }
+</script>

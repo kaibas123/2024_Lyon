@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="screen">
+        <div class="container flex aic jcc">
+            <div class="chart border">
+                <div class="value" style="--transition: 0s; --background: tomato; --height: 100%;"></div>
+                <div class="value" style="--transition: .3s; --background: yellowgreen; --height: 20%;"></div>
+                <div class="value" style="--transition: .6s; --background: cornflowerblue; --height: 50%;"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<style>
+    .chart {
+        width: 400px;
+        height: 400px;
+        padding: 2rem 2.25rem;
+        display: flex;
+        align-items: end;
+        justify-content: space-around;
+        cursor: pointer;
+    }
+
+    .chart .value {
+        width: 3rem;
+        height: 0;
+        background: var(--background);
+        transition: .5s var(--transition);
+    }
+
+    .chart:hover .value {
+        height: var(--height);
+    }
+</style>

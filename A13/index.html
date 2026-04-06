@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="screen">
+        <div class="drip">
+            <div class="dot"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </div>
+
+        <svg>
+            <defs>
+                <filter id="drip">
+                    <feGaussianBlur stdDeviation="10" />
+                    <feColorMatrix values="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 20 -7" />
+                </filter>
+            </defs>
+        </svg>
+    </div>
+</body>
+</html>
+
+<style>
+    .screen {
+        background: #000;
+    }
+
+    svg {
+        display: none;}
+
+    .drip {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10rem;
+        filter: url(#drip);
+    }
+
+    .line {
+        width: 20rem;
+        height: 2rem;
+        border-radius: 50px;
+        background: #fff;
+    }
+
+    .dot {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: #fff;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: drip 2s ease-in-out infinite;
+    }
+
+    @keyframes drip {
+        0% {
+            top: 0;
+        }
+
+        100% {
+            top: calc(100% - 2rem);
+        }
+    }
+</style>

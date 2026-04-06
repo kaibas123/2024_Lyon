@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="screen flex gap aic">
+        <div class="container col-flex gap ais">
+            <button onclick="addCounter()" class="btn btn-success">Add a counter</button>
+
+            <div class="row w-100 g-4">
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<style>
+    .item {
+        padding: 1rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+</style>
+
+<script>
+    let counter = [];
+
+    function addCounter() {
+        counter.push(0);
+
+        setCounter();
+    }
+
+    function changeCounter(dir, i) {
+        counter[i] += dir;
+        setCounter();
+    }
+
+    function setCounter() {
+        let html = "";
+
+        counter.forEach((v, i) => {
+            html += `
+                <div class="col-4">
+                    <div class="item border">
+                        <p class="fs-3 fw-bold">${v}</p>
+
+                        <div class="btns flex gap w-100">
+                            <button onclick="changeCounter(-1, ${i})" class="btn btn-primary w-100">Decrease</button>
+                            <button onclick="changeCounter(1, ${i})" class="btn btn-danger w-100">Increase</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        document.querySelector(".row").innerHTML = html;
+    }
+</script>

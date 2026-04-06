@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="screen">
+        <div class="container">
+            <form action="compress.php" method="POST" enctype="multipart/form-data" class="col-flex ais gap">
+                <label for="folder">Select File</label>
+                <input type="file" webkitdirectory name="folder[]" id="folder">
+                <button>Compress</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

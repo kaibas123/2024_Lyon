@@ -1,0 +1,32 @@
+<?php
+
+function zipCreate($name, $file) {
+    $zip = new ZipArchive();
+
+    if ($zip->open($name, ZipArchive::CREATE) !== TRUE) return false;
+
+    for ($i = 0; $i < count($file['name']); $i++) {
+        $slash = strpos("/", $file['full_path'][$i]);
+        $fileName = substr($file['full_path'][$i], $slash + 1);
+        $zip->addFile($file['tmp_name'][$i], $fileName);
+    }
+
+    $zip->close();
+    return true;
+}
+
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+    $files = $_FILES['folder'];
+    $zipName = explode("/", $files['full_path'][0])[0] . ".zip";
+
+    if (zipCreate($zipName, $files)) {
+        if (file_exists($zipName)) {
+            header("Content-Type: application/zip");
+            header('Content-Disposition: attachment; filename="' . $zipName . '"');
+            header("Content-Length: ".filesize($zipName));
+            readfile($zipName);
+
+            unlink($zipName);
+        }
+    }
+}
